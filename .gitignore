@@ -1,0 +1,16 @@
+# Ignore everything by default
+*
+
+# Allow directories so Git can traverse them to find files
+!*/
+
+# Specifically allow the LOCAL COMMUNITY directory structure
+!LOCAL COMMUNITY/
+!LOCAL COMMUNITY/*/
+!LOCAL COMMUNITY/**/
+
+# Allow HTML files in the LOCAL COMMUNITY directory recursively
+!LOCAL COMMUNITY/**/*.html
+
+# Allow .gitignore itself
+!.gitignore

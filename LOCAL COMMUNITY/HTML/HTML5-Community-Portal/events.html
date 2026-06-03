@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Events - Events</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header id="mainHeader">
+        <h1>Community Events</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#events">Events Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="help.html" target="_blank">Help</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="events">
+            <h2>Our Events</h2>
+            <p>Here are some of the events we organized recently.</p>
+
+            <table class="gallery-table">
+                <tr>
+                    <td>
+                        <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=300&q=80" 
+                             alt="clean up drive" 
+                             title="Clean Up 2025" 
+                             class="gallery-img"
+                             ondblclick="zoomImg(this)">
+                        <p class="caption">Clean up drive</p>
+                    </td>
+                    <td>
+                        <img src="https://images.unsplash.com/photo-1542810634-71277d95dcbb?auto=format&fit=crop&w=300&q=80" 
+                             alt="farmers market" 
+                             title="Market Day" 
+                             class="gallery-img"
+                             ondblclick="zoomImg(this)">
+                        <p class="caption">Weekly Farmers Market</p>
+                    </td>
+                    <td>
+                        <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=300&q=80" 
+                             alt="concert in park" 
+                             title="Concert" 
+                             class="gallery-img"
+                             ondblclick="zoomImg(this)">
+                        <p class="caption">Music Concert</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=300&q=80" 
+                             alt="marathon run" 
+                             title="Charity Run" 
+                             class="gallery-img"
+                             ondblclick="zoomImg(this)">
+                        <p class="caption">Town Marathon</p>
+                    </td>
+                    <td>
+                        <img src="https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=300&q=80" 
+                             alt="food festival" 
+                             title="Food Fest" 
+                             class="gallery-img"
+                             ondblclick="zoomImg(this)">
+                        <p class="caption">Food Festival</p>
+                    </td>
+                    <td>
+                        <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=300&q=80" 
+                             alt="art show" 
+                             title="Art Expo" 
+                             class="gallery-img"
+                             ondblclick="zoomImg(this)">
+                        <p class="caption">Art Exhibition</p>
+                    </td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- 7. Table Styling: Upcoming Events Schedule Table -->
+        <section id="schedule-section">
+            <h2>Upcoming Events Schedule</h2>
+            <p class="caption">Note: Schedule is subject to change depending on weather conditions.</p>
+            <div class="table-responsive">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Event Name</th>
+                            <th>Date</th>
+                            <th>Location</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Weekly Farmers Market</td>
+                            <td>Every Sunday</td>
+                            <td>Town Square</td>
+                            <td>8:00 AM - 1:00 PM</td>
+                        </tr>
+                        <tr>
+                            <td>Clean Up Drive 2026</td>
+                            <td>June 15, 2026</td>
+                            <td>Town Park</td>
+                            <td>9:00 AM - 12:00 PM</td>
+                        </tr>
+                        <tr>
+                            <td>Music Concert in Park</td>
+                            <td>July 4, 2026</td>
+                            <td>Central Amphitheater</td>
+                            <td>6:00 PM - 9:00 PM</td>
+                        </tr>
+                        <tr>
+                            <td>Town Marathon</td>
+                            <td>August 20, 2026</td>
+                            <td>Main Street to Park</td>
+                            <td>7:00 AM - 11:00 AM</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="promo-video">
+            <h2>Promo Video</h2>
+            <p>Teaser of our upcoming event:</p>
+            <p id="vStatus" class="highlight"></p>
+            <video id="video" width="600" controls oncanplay="videoReady()">
+                <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+            </video>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Town Council Portal.</p>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/events.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

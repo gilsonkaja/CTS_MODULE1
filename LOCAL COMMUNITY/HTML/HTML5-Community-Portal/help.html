@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Support</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header id="mainHeader">
+        <h1>Help Center</h1>
+    </header>
+    <main>
+        <h2>Frequently Asked Questions</h2>
+        <ul>
+            <li><strong>How do I register for an event?</strong> Navigate to the <a href="contact.html">Contact</a> page and fill out the form.</li>
+            <li><strong>Where can I see past events?</strong> You can view the image gallery on the <a href="events.html">Events</a> page.</li>
+        </ul>
+        
+        <hr style="margin: 25px 0; border: 0; border-top: 1px solid #ddd;">
+        
+        <!-- 8. Box Model & Layout Control: Compare visibility: hidden vs display: none -->
+        <h2>CSS Box Model & Visibility Demonstration</h2>
+        <p>In this exercise, we demonstrate the visual difference between the CSS properties <code>display: none</code> and <code>visibility: hidden</code>.</p>
+        
+        <div style="margin-top: 15px;">
+            <h3 style="margin: 10px 0 5px 0;">Example 1: Normal Flow (All Boxes Visible)</h3>
+            <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                <div class="box-demo">Box 1</div>
+                <div class="box-demo">Box 2</div>
+                <div class="box-demo">Box 3</div>
+            </div>
+            
+            <h3 style="margin: 10px 0 5px 0;">Example 2: Using <code>display: none</code> on Box 2</h3>
+            <p class="caption">The element is completely removed from the document layout flow. It takes up 0px space, causing Box 3 to collapse into Box 2's position.</p>
+            <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                <div class="box-demo">Box 1</div>
+                <div class="box-demo hidden-display">Box 2 (display: none)</div>
+                <div class="box-demo">Box 3</div>
+            </div>
+            
+            <h3 style="margin: 10px 0 5px 0;">Example 3: Using <code>visibility: hidden</code> on Box B</h3>
+            <p class="caption">The element is hidden from view, but still occupies its regular physical dimensions in the page layout. Box C does not shift.</p>
+            <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                <div class="box-demo">Box A</div>
+                <div class="box-demo hidden-visibility">Box B (visibility: hidden)</div>
+                <div class="box-demo">Box C</div>
+            </div>
+        </div>
+
+        <button onclick="window.close()" style="margin-top: 20px;">Close Window</button>
+    </main>
+</body>
+</html>

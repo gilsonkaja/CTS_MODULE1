@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Events - Home</title>
+    <!-- Link an external stylesheet styles.css -->
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* 1. Internal style example defining body background */
+        body {
+            background-color: #f0f2f5;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- 3. ID selector #mainHeader for the header banner -->
+    <header id="mainHeader">
+        <h1>Community Events</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="#quick-links">Quick Links</a></li>
+                <li><a href="help.html" target="_blank">Help</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div id="banner">
+            <h2>Welcome to our event page!</h2>
+            <p>Check out what's happening in our town.</p>
+            <p><span style="color: yellow; font-weight: bold;">Special Announcement:</span> Register early! <span class="highlight">Free entry for first 50 students.</span></p>
+        </div>
+
+        <!-- 3. Class Selector & 8. Box Model: Event Cards container -->
+        <section id="featured-events">
+            <h2>Featured Events</h2>
+            <div class="eventCard">
+                <h3>Summer Clean Up Drive</h3>
+                <p>Help us beautify our local community park. Meet at the entrance at 9:00 AM. Free refreshments provided!</p>
+            </div>
+            <div class="eventCard">
+                <h3>Weekly Farmers Market</h3>
+                <p>Support local growers, artisans, and vendors. Fresh produce, handmade crafts, and live acoustic music.</p>
+            </div>
+        </section>
+
+        <!-- 9. Multi Column Layout: News bulletin section -->
+        <section id="bulletin">
+            <h2>Community News Bulletin</h2>
+            <div class="bulletin-content">
+                <p>The Annual Town Festival preparations are in full swing! The Town Council has announced that this year's parade will feature local school bands, decorative floats, and a special performance by local artists. Volunteers are requested to register early via the contact page.</p>
+                <p>In other news, our town has recently won the "Green Community Award" for our waste recycling initiative. Thanks to the active participation of all residents, we managed to reduce municipal waste by 25% over the past year. Let's keep up the great work in our upcoming cleanup events!</p>
+            </div>
+        </section>
+
+        <!-- 1. Inline style example: Style one heading red -->
+        <section id="quick-links">
+            <h2 style="color: #dc3545;">Quick Links</h2>
+            <p>Find out more on our <a href="events.html">Events Gallery</a> or contact us <a href="contact.html">here</a>.</p>
+            
+            <div class="geo-container">
+                <h3>Find Nearest Events</h3>
+                <p>Click below to find events near you.</p>
+                <button id="btn" onclick="findLoc()">Find Nearby Events</button>
+                <p id="result"></p>
+            </div>
+        </section>
+
+        <!-- JavaScript Dynamic Events Dashboard -->
+        <section id="dynamic-events-dashboard">
+            <h2>Interactive Event Explorer</h2>
+            <p class="caption">Explore and register for upcoming community events in real-time!</p>
+            
+            <!-- Filters & Quick Search (Exercise 8: onchange and keydown) -->
+            <div class="filter-controls" style="margin: 15px 0; display: flex; gap: 15px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 200px;">
+                    <label for="searchBar" style="display:block; font-weight:bold; margin-bottom:5px;">Search Event By Name:</label>
+                    <input type="text" id="searchBar" placeholder="Quick search by name..." style="width:100%; padding:10px; border:1px solid #ccc; border-radius:4px;">
+                </div>
+                <div style="flex: 1; min-width: 200px;">
+                    <label for="categoryFilter" style="display:block; font-weight:bold; margin-bottom:5px;">Filter By Category:</label>
+                    <select id="categoryFilter" style="width:100%; padding:10px; border:1px solid #ccc; border-radius:4px;">
+                        <option value="all">-- All Categories --</option>
+                        <option value="market">Farmers Market</option>
+                        <option value="cleanup">Clean Up</option>
+                        <option value="concert">Music Concert</option>
+                        <option value="marathon">Town Marathon</option>
+                        <option value="workshop">Workshop</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Loading Spinner (Exercise 9) -->
+            <div id="loadingSpinner" style="display: none; text-align: center; padding: 20px; font-weight: bold; color: #007bff;">
+                <div class="spinner" style="margin: 0 auto 10px auto; border: 4px solid #f3f3f3; border-top: 4px solid #007bff; border-radius: 50%; width: 30px; height: 30px; animation: spin 1s linear infinite;"></div>
+                Loading community events...
+            </div>
+
+            <!-- Dynamic event cards will be loaded here (Exercise 7) -->
+            <div id="dynamic-events-container"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Town Council Portal.</p>
+    </footer>
+
+    <!-- Load Modular JS Scripts (Exercise 1 & 9) -->
+    <script src="js/api.js"></script>
+    <script src="js/events.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/geolocation.js"></script>
+</body>
+</html>

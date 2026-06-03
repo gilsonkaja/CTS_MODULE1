@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Portal - jQuery & Frameworks Demo</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Include CDN jQuery (Exercise 14) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <header id="mainHeader">
+        <h1>jQuery & Frameworks Demo</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="jquery-demo.html">jQuery Demo</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h2>Exercise 14: jQuery Animations & Events</h2>
+        <p>This demo page illustrates how jQuery handles click handlers and standard fading card animations.</p>
+
+        <div class="demo-controls" style="margin: 20px 0;">
+            <button id="registerBtn">Simulate Registration Card Toggle</button>
+        </div>
+
+        <!-- Demonstration Card -->
+        <div id="demoCard" class="eventCard" style="display: none; border-color: #28a745;">
+            <h3>Music Concert in Park</h3>
+            <p><strong>Category:</strong> CONCERT | <strong>Location:</strong> Central Amphitheater</p>
+            <p><strong>Date:</strong> 2026-07-04 | <span class="highlight">150 seats remaining</span></p>
+            <p>Thank you! Your simulated registration has triggered this success notification card.</p>
+        </div>
+
+        <script>
+            $(document).ready(function() {
+                // Exercise 14: Click event handler binding using jQuery
+                $("#registerBtn").click(function() {
+                    console.log("[jQuery] Toggle button clicked. Animating demo card...");
+                    const card = $("#demoCard");
+                    
+                    if (card.is(":visible")) {
+                        // Exercise 14: fadeOut card animation
+                        card.fadeOut(600);
+                        $(this).text("Simulate Registration Card Toggle").css("background-color", "#28a745");
+                    } else {
+                        // Exercise 14: fadeIn card animation
+                        card.fadeIn(600);
+                        $(this).text("Hide Notification Card").css("background-color", "#dc3545");
+                    }
+                });
+            });
+        </script>
+
+        <hr style="margin: 30px 0; border: 0; border-top: 1px solid #ddd;">
+
+        <h2>Advantage of Modern JS Frameworks (React/Vue) vs. jQuery</h2>
+        <p>While jQuery is excellent for simple DOM queries and basic transition animations, it becomes challenging to maintain as applications grow. Here is a primary advantage of transitioning to modern frameworks like **React** or **Vue**:</p>
+        
+        <div class="eventCard" style="background-color: #f8f9fa; border: 1px solid #ddd;">
+            <h3>Declarative State Management & Reusability</h3>
+            <p style="margin-top: 5px; line-height: 1.6;">
+                In **jQuery**, developers must write imperative code that manually finds elements, tracks state, and updates the DOM (e.g. <code>$("#btn").click(function() { $("#card").fadeIn(); })</code>). If multiple elements depend on the same state, keeping the DOM synchronized becomes error-prone.
+            </p>
+            <p style="margin-top: 10px; line-height: 1.6;">
+                In contrast, **React** or **Vue** are **declarative** and **component-based**. You define the data (state) of the component, and the framework automatically updates the browser whenever the state changes. This "Single Source of Truth" guarantees that the UI is always perfectly in sync, makes components highly reusable across the application, and drastically reduces spaghetti DOM manipulation code.
+            </p>
+        </div>
+    </main>
+    <footer>
+        <p>&copy; 2026 Town Council Portal.</p>
+    </footer>
+</body>
+</html>
