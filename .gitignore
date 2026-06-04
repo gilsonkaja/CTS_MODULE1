@@ -12,5 +12,8 @@
 # Allow HTML files in the LOCAL COMMUNITY directory recursively
 !LOCAL COMMUNITY/**/*.html
 
+# Allow CSS files in the LOCAL COMMUNITY directory recursively
+!LOCAL COMMUNITY/**/*.css
+
 # Allow .gitignore itself
 !.gitignore
