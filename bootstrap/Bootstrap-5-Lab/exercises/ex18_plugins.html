@@ -1,0 +1,58 @@
+<html>
+<body>
+<head>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<title>js stuff</title>
+</head>
+
+<div class="container mt-4">
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#m1">
+click for modal
+</button>
+
+<div class="modal fade" id="m1">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">hello</h5>
+<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+<div class="modal-body">
+modal body here...
+</div>
+<div class="modal-footer">
+<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">close</button>
+</div>
+</div>
+</div>
+</div>
+
+<br><br>
+
+<div class="accordion" id="a1">
+<div class="accordion-item">
+<h2 class="accordion-header">
+<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#c1">
+dropdown 1
+</button>
+</h2>
+<div id="c1" class="accordion-collapse collapse show" data-bs-parent="#a1">
+<div class="accordion-body">text inside 1</div>
+</div>
+</div>
+<div class="accordion-item">
+<h2 class="accordion-header">
+<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c2">
+dropdown 2
+</button>
+</h2>
+<div id="c2" class="accordion-collapse collapse" data-bs-parent="#a1">
+<div class="accordion-body">text inside 2</div>
+</div>
+</div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

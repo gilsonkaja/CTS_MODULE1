@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bootstrap Forms</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4">
+<div class="row">
+<div class="col-md-6">
+<div class="card p-3">
+<h5>sign up</h5>
+<form>
+<div>
+<label class="form-label">Name:</label>
+<input type="text" class="form-control" placeholder="your name">
+</div>
+<br>
+<div class="mb-3">
+<label class="form-label">Username:</label>
+<div class="input-group">
+<span class="input-group-text">@</span>
+<input type="text" class="form-control" placeholder="username123">
+</div>
+</div>
+<div class="mb-3">
+<select class="form-select">
+<option>choose university</option>
+<option>my uni</option>
+</select>
+</div>
+<div class="mb-3 form-check">
+<input type="checkbox" class="form-check-input" id="c1">
+<label class="form-check-label" for="c1">i agree</label>
+</div>
+<button type="submit" class="btn btn-primary">submit</button>
+</form>
+</div>
+</div>
+
+<div class="col-md-6 mt-3 mt-md-0">
+<div class="card p-3">
+<h5>login screen</h5>
+<form>
+<div class="form-floating mb-3">
+<input type="email" class="form-control" id="f1" placeholder="test@test.com">
+<label for="f1">Email</label>
+</div>
+<div class="form-floating mb-3">
+<input type="password" class="form-control" id="f2" placeholder="pass">
+<label for="f2">Password</label>
+</div>
+<button type="submit" class="btn btn-success w-100">Login</button>
+</form>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

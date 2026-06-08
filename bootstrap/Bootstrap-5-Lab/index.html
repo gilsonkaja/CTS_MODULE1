@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootstrap 5 Interactive Lab Dashboard</title>
+  <!-- Google Fonts: Outfit & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Custom Compiled Bootstrap Stylesheet -->
+  <link href="css/custom.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  
+  <style>
+    :root {
+      --purple-glow: rgba(111, 66, 193, 0.4);
+      --glass-bg: rgba(26, 21, 44, 0.65);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --accent-color: #6f42c1;
+      --transition-speed: 0.3s;
+    }
+
+    [data-bs-theme="light"] {
+      --purple-glow: rgba(111, 66, 193, 0.15);
+      --glass-bg: rgba(255, 255, 255, 0.75);
+      --glass-border: rgba(0, 0, 0, 0.08);
+      --accent-color: #6f42c1;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: linear-gradient(135deg, #0f0a1c 0%, #1a103c 50%, #0c0817 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: #e2dcf4;
+      transition: background var(--transition-speed), color var(--transition-speed);
+    }
+
+    [data-bs-theme="light"] body {
+      background: linear-gradient(135deg, #f5f2fb 0%, #eadaf5 100%);
+      color: #3b2c5c;
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.1);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent-color);
+      border-radius: 4px;
+      opacity: 0.5;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #5a2eac;
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      border-radius: 1rem;
+      transition: transform var(--transition-speed), box-shadow var(--transition-speed), border var(--transition-speed);
+    }
+
+    [data-bs-theme="light"] .glass-card {
+      box-shadow: 0 8px 32px 0 rgba(111, 66, 193, 0.08);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(111, 66, 193, 0.3);
+    }
+
+    /* Glowing Utilities */
+    .glow-hover {
+      position: relative;
+      overflow: hidden;
+    }
+    .glow-hover::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, var(--purple-glow) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+    }
+    .glow-hover:hover::after {
+      opacity: 1;
+    }
+
+    /* Custom Header styling */
+    .hero-title {
+      font-weight: 800;
+      background: linear-gradient(135deg, #b893ff 0%, #6f42c1 50%, #ff8a00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 40px rgba(111, 66, 193, 0.2);
+    }
+
+    /* Interactive lists */
+    .exercise-item {
+      cursor: pointer;
+      border-left: 4px solid transparent;
+      transition: all var(--transition-speed);
+      border-radius: 0.25rem 0.5rem 0.5rem 0.25rem;
+    }
+    .exercise-item:hover {
+      background: rgba(111, 66, 193, 0.12);
+      border-left-color: rgba(111, 66, 193, 0.5);
+      transform: translateX(4px);
+    }
+    .exercise-item.active {
+      background: rgba(111, 66, 193, 0.25) !important;
+      border-left-color: var(--accent-color);
+      box-shadow: 0 0 15px rgba(111, 66, 193, 0.2);
+    }
+
+    /* Tabs styling */
+    .nav-pills .nav-link {
+      color: inherit;
+      border-radius: 0.5rem;
+      font-weight: 500;
+      transition: all 0.2s;
+      border: 1px solid transparent;
+    }
+    .nav-pills .nav-link:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .nav-pills .nav-link.active {
+      background-color: var(--accent-color);
+      color: white;
+      box-shadow: 0 0 15px var(--purple-glow);
+    }
+
+    /* Iframe Wrapper */
+    .preview-container {
+      position: relative;
+      background: #110d21;
+      border-radius: 0.75rem;
+      border: 1px solid var(--glass-border);
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+    [data-bs-theme="light"] .preview-container {
+      background: #fdfcff;
+    }
+    .preview-iframe {
+      width: 100%;
+      height: 550px;
+      border: none;
+      transition: all 0.4s;
+    }
+
+    /* Screen sizes presets */
+    .preview-desktop { width: 100%; }
+    .preview-tablet { width: 768px; margin: 0 auto; max-width: 100%; }
+    .preview-mobile { width: 375px; margin: 0 auto; max-width: 100%; }
+
+    /* Code Block Area */
+    .code-container {
+      position: relative;
+      background: #090612;
+      border-radius: 0.75rem;
+      max-height: 550px;
+      overflow-y: auto;
+      border: 1px solid var(--glass-border);
+    }
+    [data-bs-theme="light"] .code-container {
+      background: #f7f5fa;
+    }
+    .code-content {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.875rem;
+      padding: 1.25rem;
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-all;
+      color: #d8cff2;
+    }
+    [data-bs-theme="light"] .code-content {
+      color: #2b1f47;
+    }
+
+    /* Flashcards */
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 250px;
+      text-align: center;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .flashcard.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+    .flashcard-front, .flashcard-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    .flashcard-front {
+      background: linear-gradient(135deg, rgba(111, 66, 193, 0.15) 0%, rgba(26, 21, 44, 0.9) 100%);
+      border: 1px solid rgba(111, 66, 193, 0.3);
+      color: #fff;
+    }
+    [data-bs-theme="light"] .flashcard-front {
+      background: linear-gradient(135deg, rgba(111, 66, 193, 0.05) 0%, rgba(255, 255, 255, 0.95) 100%);
+      color: #3b2c5c;
+    }
+    .flashcard-back {
+      background: linear-gradient(135deg, rgba(26, 21, 44, 0.95) 0%, rgba(111, 66, 193, 0.25) 100%);
+      border: 1px solid rgba(111, 66, 193, 0.4);
+      color: #e2dcf4;
+      transform: rotateY(180deg);
+    }
+    [data-bs-theme="light"] .flashcard-back {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(111, 66, 193, 0.1) 100%);
+      color: #2b1f47;
+    }
+
+    /* Metric Cards */
+    .metric-card {
+      border-radius: 1rem;
+      padding: 1.25rem;
+      transition: all var(--transition-speed);
+    }
+    .metric-card:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Quiz styling */
+    .quiz-option {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      border-radius: 0.5rem;
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .quiz-option:hover {
+      background: rgba(111, 66, 193, 0.1);
+      border-color: rgba(111, 66, 193, 0.4);
+      transform: translateX(4px);
+    }
+    .quiz-option.correct {
+      background: rgba(25, 135, 84, 0.2) !important;
+      border-color: rgb(25, 135, 84) !important;
+      color: #a3cfbb !important;
+    }
+    [data-bs-theme="light"] .quiz-option.correct {
+      background: rgba(25, 135, 84, 0.1) !important;
+      color: #146c43 !important;
+    }
+    .quiz-option.incorrect {
+      background: rgba(220, 53, 69, 0.2) !important;
+      border-color: rgb(220, 53, 69) !important;
+      color: #f1aeb5 !important;
+    }
+    [data-bs-theme="light"] .quiz-option.incorrect {
+      background: rgba(220, 53, 69, 0.1) !important;
+      color: #b02a37 !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav class="navbar navbar-expand-lg glass-card m-3 border-0 py-3">
+    <div class="container-fluid px-4">
+      <span class="navbar-brand d-flex align-items-center gap-2">
+        <div class="bg-primary rounded-3 d-flex align-items-center justify-content-center" style="width: 42px; height: 42px; box-shadow: 0 0 15px rgba(111, 66, 193, 0.6)">
+          <i class="bi bi-bootstrap-fill text-white fs-4"></i>
+        </div>
+        <div>
+          <span class="fw-bold fs-5 text-white mb-0 d-block">Bootstrap 5 Lab</span>
+          <small class="text-muted fs-7">Interactive Command Center</small>
+        </div>
+      </span>
+      
+      <div class="d-flex align-items-center gap-3 ms-auto">
+        <!-- Theme Toggle -->
+        <button id="themeToggle" class="btn btn-outline-secondary rounded-circle px-2 py-1" title="Toggle Light/Dark Theme">
+          <i class="bi bi-moon-stars-fill fs-5" id="themeIcon"></i>
+        </button>
+        <!-- Sass Status Badge -->
+        <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill d-none d-md-flex align-items-center gap-1">
+          <span class="spinner-grow spinner-grow-sm text-success" role="status" style="animation-duration: 1.5s;"></span>
+          Sass Live Compiled
+        </span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid px-4">
+    <!-- Top Metrics Rows -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-3 col-sm-6">
+        <div class="glass-card metric-card d-flex align-items-center gap-3">
+          <div class="p-3 bg-primary-subtle text-primary rounded-3 fs-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+            <i class="bi bi-journal-code"></i>
+          </div>
+          <div>
+            <span class="text-muted d-block fs-7 uppercase">Total Exercises</span>
+            <span class="fw-bold fs-4">19 / 19</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <div class="glass-card metric-card d-flex align-items-center gap-3">
+          <div class="p-3 bg-success-subtle text-success rounded-3 fs-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+            <i class="bi bi-check2-all"></i>
+          </div>
+          <div>
+            <span class="text-muted d-block fs-7">Status Check</span>
+            <span class="fw-bold text-success fs-4">Completed</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <div class="glass-card metric-card d-flex align-items-center gap-3">
+          <div class="p-3 bg-info-subtle text-info rounded-3 fs-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+            <i class="bi bi-patch-question"></i>
+          </div>
+          <div>
+            <span class="text-muted d-block fs-7">Viva Q&As</span>
+            <span class="fw-bold fs-4" id="vivaProgress">0 / 20</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <div class="glass-card metric-card d-flex align-items-center gap-3">
+          <div class="p-3 bg-warning-subtle text-warning rounded-3 fs-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+            <i class="bi bi-award-fill"></i>
+          </div>
+          <div>
+            <span class="text-muted d-block fs-7">Quiz Best Score</span>
+            <span class="fw-bold fs-4" id="quizScoreText">No attempts</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Section Grid -->
+    <div class="row g-4 mb-5">
+      
+      <!-- Left Column: Exercises Navigation Sidebar (4 Columns) -->
+      <div class="col-lg-4">
+        <div class="glass-card p-4 h-100">
+          <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom border-light-subtle">
+            <h5 class="fw-bold mb-0 text-white"><i class="bi bi-list-stars me-2 text-primary"></i>Exercises Index</h5>
+            <span class="badge bg-secondary rounded-pill fs-7 px-3 py-1">19 Files</span>
+          </div>
+          
+          <!-- Search exercises bar -->
+          <div class="input-group input-group-sm mb-4">
+            <span class="input-group-text bg-transparent border-light-subtle"><i class="bi bi-search text-muted"></i></span>
+            <input type="text" id="exerciseSearch" class="form-control bg-transparent border-light-subtle" placeholder="Search exercises, utilities, layout...">
+          </div>
+
+          <!-- Exercises Scrollable Container -->
+          <div class="overflow-y-auto pe-1" style="max-height: 520px;" id="exercisesSidebar">
+            <!-- Module categories will be dynamically generated by JS for extreme elegance -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Content Viewer Pane (8 Columns) -->
+      <div class="col-lg-8">
+        <div class="glass-card p-4 h-100">
+          <!-- Pane Tabs & Controls Header -->
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 pb-3 border-bottom border-light-subtle">
+            <ul class="nav nav-pills gap-2" id="dashboardTabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active d-flex align-items-center gap-2" id="preview-tab" data-bs-toggle="pill" data-bs-target="#preview-pane" type="button" role="tab" aria-controls="preview-pane" aria-selected="true">
+                  <i class="bi bi-play-circle-fill"></i> Interactive Preview
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link d-flex align-items-center gap-2" id="code-tab" data-bs-toggle="pill" data-bs-target="#code-pane" type="button" role="tab" aria-controls="code-pane" aria-selected="false">
+                  <i class="bi bi-code-slash"></i> View Source
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link d-flex align-items-center gap-2" id="viva-tab" data-bs-toggle="pill" data-bs-target="#viva-pane" type="button" role="tab" aria-controls="viva-pane" aria-selected="false">
+                  <i class="bi bi-patch-question-fill"></i> Viva Preparation Hub
+                </button>
+              </li>
+            </ul>
+
+            <!-- Active File Info / Control Buttons -->
+            <div class="d-flex align-items-center gap-2" id="viewerToolbar">
+              <!-- Responsive Screen Sizes Buttons (only active on Preview tab) -->
+              <div class="btn-group btn-group-sm me-2" role="group" id="screenResizeGroup">
+                <button type="button" class="btn btn-outline-secondary active" id="btnDesktop" title="Desktop view">
+                  <i class="bi bi-display"></i>
+                </button>
+                <button type="button" class="btn btn-outline-secondary" id="btnTablet" title="Tablet view (768px)">
+                  <i class="bi bi-tablet"></i>
+                </button>
+                <button type="button" class="btn btn-outline-secondary" id="btnMobile" title="Mobile view (375px)">
+                  <i class="bi bi-phone"></i>
+                </button>
+              </div>
+
+              <!-- Share/External button -->
+              <a href="#" target="_blank" class="btn btn-sm btn-outline-secondary" id="btnExternal" title="Open in new tab">
+                <i class="bi bi-box-arrow-up-right"></i>
+              </a>
+              <!-- Refresh button -->
+              <button class="btn btn-sm btn-outline-secondary" id="btnReload" title="Reload interactive view">
+                <i class="bi bi-arrow-clockwise"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tab Content Display Panes -->
+          <div class="tab-content" id="dashboardTabContent">
+            
+            <!-- 1. Interactive Preview Pane -->
+            <div class="tab-pane fade show active" id="preview-pane" role="tabpanel" aria-labelledby="preview-tab">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="badge bg-primary px-2" id="activeExLabel">EX 1</span>
+                  <h6 class="fw-bold mb-0 text-white" id="activeExTitle">Setup & CDNs</h6>
+                </div>
+                <small class="text-muted" id="activeExFile">exercises/ex1_setup.html</small>
+              </div>
+              
+              <div class="preview-container">
+                <iframe id="previewFrame" src="exercises/ex1_setup.html" class="preview-iframe preview-desktop"></iframe>
+              </div>
+            </div>
+            
+            <!-- 2. Source Code Pane -->
+            <div class="tab-pane fade" id="code-pane" role="tabpanel" aria-labelledby="code-tab">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="badge bg-secondary px-2" id="activeExLabelCode">EX 1</span>
+                  <h6 class="fw-bold mb-0 text-white" id="activeExTitleCode">Setup & CDNs</h6>
+                </div>
+                <button class="btn btn-xs btn-outline-primary" id="btnCopyCode" onclick="copySourceCode()">
+                  <i class="bi bi-clipboard me-1"></i> Copy Source
+                </button>
+              </div>
+              
+              <div class="code-container">
+                <pre class="code-content"><code id="codeViewerBlock">Fetching source code...</code></pre>
+              </div>
+            </div>
+            
+            <!-- 3. Viva Preparation Hub Pane -->
+            <div class="tab-pane fade" id="viva-pane" role="tabpanel" aria-labelledby="viva-tab">
+              <div class="row">
+                <!-- Tab sub-navigation -->
+                <div class="col-12 mb-3">
+                  <div class="btn-group btn-group-sm w-100" role="group">
+                    <input type="radio" class="btn-check" name="vivamode" id="viva-mode-flash" autocomplete="off" checked>
+                    <label class="btn btn-outline-primary" for="viva-mode-flash"><i class="bi bi-card-text me-1"></i> Study Flashcards</label>
+
+                    <input type="radio" class="btn-check" name="vivamode" id="viva-mode-quiz" autocomplete="off">
+                    <label class="btn btn-outline-primary" for="viva-mode-quiz"><i class="bi bi-clipboard2-pulse me-1"></i> Active Practice Quiz</label>
+                  </div>
+                </div>
+
+                <!-- Flashcards Mode container -->
+                <div id="vivaFlashcardsSection" class="col-12 text-center py-2">
+                  <div class="flashcard mx-auto mb-4" style="max-width: 500px;" onclick="flipFlashcard()">
+                    <div class="flashcard-inner">
+                      <div class="flashcard-front">
+                        <small class="text-muted mb-2 uppercase" id="cardIndexText">Flashcard 1 of 20</small>
+                        <h5 class="fw-bold mb-3" id="cardQuestionText">Loading Viva Question...</h5>
+                        <div class="text-primary mt-2 fs-7"><i class="bi bi-arrow-left-right me-1"></i> Click card to flip and reveal answer</div>
+                      </div>
+                      <div class="flashcard-back">
+                        <small class="text-muted mb-2 uppercase">Answer</small>
+                        <p class="fs-6 px-3" id="cardAnswerText">Loading Answer...</p>
+                        <div class="text-muted mt-2 fs-7"><i class="bi bi-arrow-left-right me-1"></i> Click card to return</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="d-flex justify-content-center gap-3">
+                    <button class="btn btn-outline-secondary px-3" onclick="prevFlashcard()">
+                      <i class="bi bi-arrow-left me-1"></i> Previous
+                    </button>
+                    <button class="btn btn-primary px-4" onclick="markCardMastered()">
+                      <i class="bi bi-bookmark-check me-1"></i> Mastered
+                    </button>
+                    <button class="btn btn-outline-secondary px-3" onclick="nextFlashcard()">
+                      Next <i class="bi bi-arrow-right ms-1"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Interactive Quiz Mode container -->
+                <div id="vivaQuizSection" class="col-12 d-none py-2">
+                  <div class="card bg-black bg-opacity-20 border border-light-subtle rounded-3 p-4">
+                    <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom border-light-subtle">
+                      <span class="badge bg-warning text-dark fw-bold" id="quizQuestionNumber">Question 1 of 5</span>
+                      <span class="text-muted fs-7">Score: <strong class="text-success" id="quizCurrentScore">0</strong></span>
+                    </div>
+
+                    <h5 class="fw-bold mb-4 text-white" id="quizQuestionText">Loading Quiz Question...</h5>
+
+                    <div class="d-flex flex-column gap-2 mb-4" id="quizOptionsContainer">
+                      <!-- Render options dynamically -->
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center pt-2">
+                      <button class="btn btn-outline-secondary btn-sm" id="btnQuitQuiz" onclick="endQuiz(true)">Quit Quiz</button>
+                      <button class="btn btn-primary btn-sm d-none" id="btnNextQuiz" onclick="nextQuizQuestion()">Next Question <i class="bi bi-arrow-right ms-1"></i></button>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Dashboard Javascript Logic -->
+  <script>
+    // Exercises Database structured list
+    const exercisesList = [
+      {
+        id: 1,
+        title: "Setup & CDNs",
+        file: "ex1_setup.html",
+        category: "Module 1: Setup & Grid System",
+        description: "Initial linking of Bootstrap 5 CSS via standard CDN. Base template testing.",
+        tags: ["CDN", "Setup", "Primary Button"]
+      },
+      {
+        id: 2,
+        title: "Container & Layout",
+        file: "ex2_structure.html",
+        category: "Module 1: Setup & Grid System",
+        description: "Working with container classes and margin-top standard classes.",
+        tags: ["Container", "Padding", "Structure"]
+      },
+      {
+        id: 3,
+        title: "Responsive Grid Layout",
+        file: "ex3_grid.html",
+        category: "Module 1: Setup & Grid System",
+        description: "Implementing basic row and column divisions using responsive width grids.",
+        tags: ["Grid", "Row", "Columns", "Response"]
+      },
+      {
+        id: 4,
+        title: "Advanced Column Spans",
+        file: "ex4_columns.html",
+        category: "Module 1: Setup & Grid System",
+        description: "Understanding offset, multi-width rows, and columns responsive triggers.",
+        tags: ["Offset", "Col-span", "Adaptive"]
+      },
+      {
+        id: 5,
+        title: "Grid & Flex Alignment",
+        file: "ex5_alignment.html",
+        category: "Module 2: Alignment & Flexbox",
+        description: "Vertical and horizontal aligning using flex structures inside column systems.",
+        tags: ["Align", "Flexbox", "Center"]
+      },
+      {
+        id: 6,
+        title: "Modern Flex Utilities",
+        file: "ex6_flexbox.html",
+        category: "Module 2: Alignment & Flexbox",
+        description: "Direction, justification, order, and grow/shrink utilities applied to lists.",
+        tags: ["Flex-grow", "Order", "Spacing", "Justify"]
+      },
+      {
+        id: 7,
+        title: "Typography Styles",
+        file: "ex7_typography.html",
+        category: "Module 3: Content & UI Elements",
+        description: "Testing lead text, text transforms, blockquotes, and utility weights.",
+        tags: ["Lead", "Typography", "Quote", "Weights"]
+      },
+      {
+        id: 8,
+        title: "Interactive Form Fields",
+        file: "ex8_forms.html",
+        category: "Module 3: Content & UI Elements",
+        description: "Styling login/register cards using floating labels and custom input wrappers.",
+        tags: ["Forms", "Inputs", "Floating Labels", "Validation"]
+      },
+      {
+        id: 9,
+        title: "Contextual Buttons",
+        file: "ex9_buttons.html",
+        category: "Module 3: Content & UI Elements",
+        description: "Styling outlined, block, small/large, and disabled contextual buttons.",
+        tags: ["Buttons", "Outlines", "Sizes", "Disabled"]
+      },
+      {
+        id: 10,
+        title: "Responsive Navigation Bar",
+        file: "ex10_navbar.html",
+        category: "Module 3: Content & UI Elements",
+        description: "Responsive navbar that automatically collapses into a burger on mobile screens.",
+        tags: ["Navbar", "Collapse", "Hamburger", "Brand"]
+      },
+      {
+        id: 11,
+        title: "Visual Cards Layout",
+        file: "ex11_cards.html",
+        category: "Module 3: Content & UI Elements",
+        description: "Testing standard flex-aligned image cards, headers, links, and text borders.",
+        tags: ["Cards", "Layout", "Borders", "Visual"]
+      },
+      {
+        id: 12,
+        title: "Spacing & Layout Gaps",
+        file: "ex12_spacing.html",
+        category: "Module 4: Utilities & Styles",
+        description: "Finetuning borders, column padding, and element separation gaps.",
+        tags: ["Margins", "Padding", "Gaps", "Spacing"]
+      },
+      {
+        id: 13,
+        title: "Color Themes Context",
+        file: "ex13_colors.html",
+        category: "Module 4: Utilities & Styles",
+        description: "Testing standard primary, info, danger, warning and dark background colors.",
+        tags: ["Backgrounds", "Colors", "Text-themes"]
+      },
+      {
+        id: 14,
+        title: "Responsive Visibility",
+        file: "ex14_visibility.html",
+        category: "Module 4: Utilities & Styles",
+        description: "Exclusively showing or hiding elements dynamically on selective screen sizes.",
+        tags: ["Visibility", "Responsive-Hide", "Displays"]
+      },
+      {
+        id: 15,
+        title: "Border Radius & Shapes",
+        file: "ex15_borders.html",
+        category: "Module 4: Utilities & Styles",
+        description: "Adding beautiful rounded-pill, square, and border accent lines around panels.",
+        tags: ["Borders", "Radius", "Shadows", "Shapes"]
+      },
+      {
+        id: 16,
+        title: "Relative & Absolute Position",
+        file: "ex16_position.html",
+        category: "Module 4: Utilities & Styles",
+        description: "Testing badge positions and footer anchoring using position utilities.",
+        tags: ["Relative", "Absolute", "Sticky", "Badge"]
+      },
+      {
+        id: 17,
+        title: "Integrated Vector Icons",
+        file: "ex17_icons.html",
+        category: "Module 4: Utilities & Styles",
+        description: "Using standard Bootstrap SVG icon sets inside layouts.",
+        tags: ["Icons", "SVGs", "List-groups"]
+      },
+      {
+        id: 18,
+        title: "JavaScript Live Plugins",
+        file: "ex18_plugins.html",
+        category: "Module 5: Advanced & Plugins",
+        description: "Dynamic popups, collapsible accordion items, and interaction toggles.",
+        tags: ["Modal", "Accordion", "Javascript", "Plugins"]
+      },
+      {
+        id: 19,
+        title: "Sass Customization Core",
+        file: "ex19_sass.html",
+        category: "Module 5: Advanced & Plugins",
+        description: "Testing variables, overrides, border definitions and compiled custom CSS.",
+        tags: ["Sass", "Custom SCSS", "Overrides", "Purple Theme"]
+      }
+    ];
+
+    // Viva Questions Database
+    const vivaData = [
+      { q: "What is Bootstrap 5?", a: "Bootstrap 5 is a popular, free, open-source CSS framework directed at responsive, mobile-first front-end web development." },
+      { q: "How does Bootstrap 5 differ from Bootstrap 4?", a: "Bootstrap 5 removed the dependency on jQuery, dropped support for older browsers like IE11, updated its grid system, added utility APIs, and provided its own SVG icon library." },
+      { q: "What is the purpose of the `.container` class?", a: "It provides a responsive, fixed-width or fluid-width container that centers and pads your site's content." },
+      { q: "Explain the Bootstrap grid system.", a: "It uses a 12-column layout utilizing Flexbox. It scales up to 12 columns as the device or viewport size increases using classes like `.col-sm-`, `.col-md-`, etc." },
+      { q: "What does `col-md-6` mean?", a: "It means the column will span 6 out of 12 available columns (i.e., 50% width) on medium-sized screens (tablets) and larger." },
+      { q: "Why do we include `bootstrap.bundle.min.js` instead of just `bootstrap.min.js`?", a: "The bundle includes Popper.js, which is required for tooltips, popovers, and dropdowns to function correctly." },
+      { q: "How do you vertically center an item in a Bootstrap row?", a: "By applying the `align-items-center` flexbox utility class to the parent `.row` container." },
+      { q: "What is a contextual class?", a: "Classes like `primary`, `success`, `danger`, and `warning` that apply semantic colors to elements (e.g., `btn-primary`, `bg-danger`)." },
+      { q: "How do you make an image responsive in Bootstrap 5?", a: "By applying the `.img-fluid` class, which applies `max-width: 100%;` and `height: auto;`." },
+      { q: "What class is used to create a floating label in a form?", a: "The `.form-floating` class wrapper around the input and label." },
+      { q: "How do you hide an element exclusively on mobile screens?", a: "By using the classes `.d-none .d-md-block`." },
+      { q: "What replaced the `.media` object class in Bootstrap 5?", a: "Standard Flexbox utilities (e.g., `d-flex`, `flex-shrink-0`, `flex-grow-1`) replaced the dedicated media object classes." },
+      { q: "How can you apply a margin to the top of an element?", a: "By using the `mt-*` classes (e.g., `mt-3`, `mt-5`)." },
+      { q: "What is the purpose of `position-absolute`?", a: "It removes the element from the normal document flow and positions it relative to its closest positioned ancestor (usually an element with `position-relative`)." },
+      { q: "How do you make a button look like an outline rather than solid?", a: "By using the `.btn-outline-*` classes (e.g., `.btn-outline-primary`)." },
+      { q: "What is a Modal in Bootstrap?", a: "A modal is a dialog box/popup window that is displayed on top of the current page content." },
+      { q: "What does the `data-bs-toggle` attribute do?", a: "It tells the Bootstrap JavaScript plugin what action to perform, such as toggling a modal, collapse, or dropdown." },
+      { q: "Why customize Bootstrap using Sass rather than standard CSS?", a: "Sass allows you to modify Bootstrap's core variables (like colors, fonts, and spacing) before compilation, resulting in a clean output without having to write extensive CSS overrides." },
+      { q: "In the Sass setup, why is `_variables.scss` imported before `bootstrap.scss`?", a: "Because Bootstrap 5 uses `!default` flags for its variables. Importing our custom variables first ensures they override the defaults during compilation." },
+      { q: "What npm command was configured to compile the Sass?", a: "In the `package.json`, we configured `\"compile:sass\": \"sass scss/custom.scss css/custom.css\"` which uses the Dart Sass CLI to compile the styles." }
+    ];
+
+    // State Variables
+    let currentActiveId = 1;
+    let masteredCards = new Set();
+    let currentCardIndex = 0;
+    
+    // Quiz State
+    let quizActive = false;
+    let quizQuestionIndex = 0;
+    let quizScore = 0;
+    let quizSelectedQuestions = [];
+
+    // DOM Elements
+    const previewFrame = document.getElementById('previewFrame');
+    const codeViewerBlock = document.getElementById('codeViewerBlock');
+    
+    const activeExLabel = document.getElementById('activeExLabel');
+    const activeExTitle = document.getElementById('activeExTitle');
+    const activeExFile = document.getElementById('activeExFile');
+    
+    const activeExLabelCode = document.getElementById('activeExLabelCode');
+    const activeExTitleCode = document.getElementById('activeExTitleCode');
+    
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    
+    const screenResizeGroup = document.getElementById('screenResizeGroup');
+    const viewerToolbar = document.getElementById('viewerToolbar');
+    
+    // Init Function
+    document.addEventListener('DOMContentLoaded', () => {
+      // Setup Theme (Default: dark)
+      if (localStorage.getItem('theme') === 'light') {
+        setTheme('light');
+      } else {
+        setTheme('dark');
+      }
+
+      // Generate Sidebar
+      renderSidebar(exercisesList);
+
+      // Load First Exercise
+      loadExercise(1);
+
+      // Initialize Flashcard Q&A
+      updateFlashcard();
+
+      // Setup Event Listeners
+      themeToggle.addEventListener('click', toggleTheme);
+
+      // Sidebar search input listener
+      document.getElementById('exerciseSearch').addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase();
+        const filtered = exercisesList.filter(ex => 
+          ex.title.toLowerCase().includes(query) || 
+          ex.description.toLowerCase().includes(query) ||
+          ex.tags.some(t => t.toLowerCase().includes(query))
+        );
+        renderSidebar(filtered);
+      });
+
+      // Tab selection listener to show/hide screen size tools
+      document.getElementById('preview-tab').addEventListener('shown.bs.tab', () => {
+        document.getElementById('screenResizeGroup').classList.remove('d-none');
+      });
+      document.getElementById('code-tab').addEventListener('shown.bs.tab', () => {
+        document.getElementById('screenResizeGroup').classList.add('d-none');
+        loadSourceCode();
+      });
+      document.getElementById('viva-tab').addEventListener('shown.bs.tab', () => {
+        document.getElementById('screenResizeGroup').classList.add('d-none');
+      });
+
+      // Reload interactive iframe button
+      document.getElementById('btnReload').addEventListener('click', () => {
+        previewFrame.src = previewFrame.src;
+      });
+
+      // Screen size resize presets
+      document.getElementById('btnDesktop').addEventListener('click', (e) => {
+        resizeFrame('preview-desktop', e.currentTarget);
+      });
+      document.getElementById('btnTablet').addEventListener('click', (e) => {
+        resizeFrame('preview-tablet', e.currentTarget);
+      });
+      document.getElementById('btnMobile').addEventListener('click', (e) => {
+        resizeFrame('preview-mobile', e.currentTarget);
+      });
+
+      // Check URL and custom updates
+      updateMasteredCount();
+
+      // Listen for Viva sub-navigation change
+      document.getElementById('viva-mode-flash').addEventListener('change', () => {
+        document.getElementById('vivaFlashcardsSection').classList.remove('d-none');
+        document.getElementById('vivaQuizSection').classList.add('d-none');
+      });
+      document.getElementById('viva-mode-quiz').addEventListener('change', () => {
+        document.getElementById('vivaFlashcardsSection').classList.add('d-none');
+        document.getElementById('vivaQuizSection').classList.remove('d-none');
+        startQuiz();
+      });
+    });
+
+    // Theme setter
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-bs-theme', theme);
+      localStorage.setItem('theme', theme);
+      if (theme === 'light') {
+        themeIcon.className = "bi bi-sun-fill fs-5";
+      } else {
+        themeIcon.className = "bi bi-moon-stars-fill fs-5";
+      }
+    }
+
+    function toggleTheme() {
+      const currentTheme = document.documentElement.getAttribute('data-bs-theme');
+      setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+    }
+
+    // Render Sidebar Grouped by Modules
+    function renderSidebar(list) {
+      const sidebarContainer = document.getElementById('exercisesSidebar');
+      sidebarContainer.innerHTML = '';
+
+      if (list.length === 0) {
+        sidebarContainer.innerHTML = `<div class="text-center text-muted py-5"><i class="bi bi-emoji-neutral fs-2 d-block mb-2"></i>No exercises matched your search</div>`;
+        return;
+      }
+
+      // Group categories
+      const groups = {};
+      list.forEach(ex => {
+        if (!groups[ex.category]) {
+          groups[ex.category] = [];
+        }
+        groups[ex.category].push(ex);
+      });
+
+      // Loop categories
+      Object.keys(groups).forEach(category => {
+        const catHeader = document.createElement('div');
+        catHeader.className = "text-muted fs-7 fw-bold text-uppercase mt-3 mb-2 px-2";
+        catHeader.textContent = category;
+        sidebarContainer.appendChild(catHeader);
+
+        const groupList = document.createElement('div');
+        groupList.className = "d-flex flex-column gap-1";
+
+        groups[category].forEach(ex => {
+          const item = document.createElement('div');
+          item.className = `exercise-item p-2 d-flex align-items-center justify-content-between ${ex.id === currentActiveId ? 'active' : ''}`;
+          item.id = `sidebar-item-${ex.id}`;
+          item.onclick = () => loadExercise(ex.id);
+
+          const innerText = `
+            <div class="d-flex align-items-center gap-2">
+              <span class="badge bg-secondary-subtle text-secondary rounded-pill font-monospace" style="font-size: 0.75rem">EX ${ex.id}</span>
+              <div>
+                <span class="d-block fw-semibold text-white fs-6 item-title-text">${ex.title}</span>
+              </div>
+            </div>
+            <i class="bi bi-chevron-right text-muted opacity-50"></i>
+          `;
+          item.innerHTML = innerText;
+          groupList.appendChild(item);
+        });
+
+        sidebarContainer.appendChild(groupList);
+      });
+      
+      // Update the styled title texts based on active theme
+      adjustItemColorForTheme();
+    }
+
+    // Adjust sidebar item color explicitly for light theme readability
+    function adjustItemColorForTheme() {
+      const theme = document.documentElement.getAttribute('data-bs-theme');
+      const items = document.querySelectorAll('.item-title-text');
+      items.forEach(el => {
+        if (theme === 'light') {
+          el.className = el.className.replace('text-white', 'text-dark');
+        } else {
+          el.className = el.className.replace('text-dark', 'text-white');
+        }
+      });
+    }
+
+    // Resize Interactive iframe container
+    function resizeFrame(sizeClass, clickedBtn) {
+      // Remove active from group
+      const btns = screenResizeGroup.querySelectorAll('button');
+      btns.forEach(b => b.classList.remove('active'));
+      clickedBtn.classList.add('active');
+
+      // Change class
+      previewFrame.className = `preview-iframe ${sizeClass}`;
+    }
+
+    // Load selected exercise
+    function loadExercise(id) {
+      currentActiveId = id;
+      const ex = exercisesList.find(e => e.id === id);
+      if (!ex) return;
+
+      // Update sidebar active classes
+      const items = document.querySelectorAll('.exercise-item');
+      items.forEach(item => item.classList.remove('active'));
+      
+      const activeItem = document.getElementById(`sidebar-item-${id}`);
+      if (activeItem) activeItem.classList.add('active');
+
+      // Update Live Preview labels
+      activeExLabel.textContent = `EX ${ex.id}`;
+      activeExTitle.textContent = ex.title;
+      activeExFile.textContent = `exercises/${ex.file}`;
+      
+      activeExLabelCode.textContent = `EX ${ex.id}`;
+      activeExTitleCode.textContent = ex.title;
+
+      // Update iframe source
+      previewFrame.src = `exercises/${ex.file}`;
+
+      // Update external link
+      document.getElementById('btnExternal').href = `exercises/${ex.file}`;
+
+      // If active tab is code view, load code
+      const activeTab = document.querySelector('.nav-pills .nav-link.active');
+      if (activeTab && activeTab.id === 'code-tab') {
+        loadSourceCode();
+      }
+    }
+
+    // Load source code of active exercise
+    function loadSourceCode() {
+      codeViewerBlock.textContent = 'Loading source code...';
+      const ex = exercisesList.find(e => e.id === currentActiveId);
+      if (!ex) return;
+
+      fetch(`exercises/${ex.file}`)
+        .then(response => {
+          if (!response.ok) throw new Error("Could not load exercise code");
+          return response.text();
+        })
+        .then(text => {
+          // Escape HTML characters
+          const escaped = text
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+          codeViewerBlock.innerHTML = escaped;
+        })
+        .catch(err => {
+          codeViewerBlock.textContent = `Error loading source code: ${err.message}`;
+        });
+    }
+
+    // Copy source code to clipboard
+    function copySourceCode() {
+      const codeText = codeViewerBlock.textContent;
+      navigator.clipboard.writeText(codeText)
+        .then(() => {
+          const btn = document.getElementById('btnCopyCode');
+          btn.innerHTML = `<i class="bi bi-check2-all me-1"></i> Copied!`;
+          btn.classList.replace('btn-outline-primary', 'btn-success');
+          setTimeout(() => {
+            btn.innerHTML = `<i class="bi bi-clipboard me-1"></i> Copy Source`;
+            btn.classList.replace('btn-success', 'btn-outline-primary');
+          }, 2000);
+        })
+        .catch(err => {
+          alert('Failed to copy text: ' + err);
+        });
+    }
+
+    // Flashcard Logic
+    function updateFlashcard() {
+      // Reset flip
+      document.querySelector('.flashcard').classList.remove('flipped');
+      
+      const qText = document.getElementById('cardQuestionText');
+      const aText = document.getElementById('cardAnswerText');
+      const indexText = document.getElementById('cardIndexText');
+
+      qText.textContent = vivaData[currentCardIndex].q;
+      aText.textContent = vivaData[currentCardIndex].a;
+      indexText.textContent = `Flashcard ${currentCardIndex + 1} of ${vivaData.length}`;
+    }
+
+    function flipFlashcard() {
+      document.querySelector('.flashcard').classList.toggle('flipped');
+    }
+
+    function nextFlashcard() {
+      currentCardIndex = (currentCardIndex + 1) % vivaData.length;
+      updateFlashcard();
+    }
+
+    function prevFlashcard() {
+      currentCardIndex = (currentCardIndex - 1 + vivaData.length) % vivaData.length;
+      updateFlashcard();
+    }
+
+    function markCardMastered() {
+      masteredCards.add(currentCardIndex);
+      updateMasteredCount();
+      // Show mini animations/alerts
+      nextFlashcard();
+    }
+
+    function updateMasteredCount() {
+      document.getElementById('vivaProgress').textContent = `${masteredCards.size} / ${vivaData.length}`;
+    }
+
+    // Quiz Mode Logic
+    function startQuiz() {
+      quizActive = true;
+      quizQuestionIndex = 0;
+      quizScore = 0;
+      
+      // Shuffle Q&As and pick 5 random questions
+      const shuffled = [...vivaData].sort(() => 0.5 - Math.random());
+      quizSelectedQuestions = shuffled.slice(0, 5);
+      
+      document.getElementById('vivaQuizSection').classList.remove('d-none');
+      document.getElementById('quizCurrentScore').textContent = '0';
+      
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const q = quizSelectedQuestions[quizQuestionIndex];
+      document.getElementById('quizQuestionNumber').textContent = `Question ${quizQuestionIndex + 1} of 5`;
+      document.getElementById('quizQuestionText').textContent = q.q;
+
+      // Create multiple choice options (1 correct, 3 incorrect from other answers)
+      const options = [q.a];
+      const otherAnswers = vivaData.filter(item => item.a !== q.a).map(item => item.a);
+      const shuffledOthers = otherAnswers.sort(() => 0.5 - Math.random());
+      
+      // Pick 3 distractors
+      options.push(shuffledOthers[0], shuffledOthers[1], shuffledOthers[2]);
+      // Shuffle options
+      const finalOptions = options.sort(() => 0.5 - Math.random());
+
+      const container = document.getElementById('quizOptionsContainer');
+      container.innerHTML = '';
+      document.getElementById('btnNextQuiz').classList.add('d-none');
+
+      finalOptions.forEach((optText, index) => {
+        const opt = document.createElement('div');
+        opt.className = 'quiz-option d-flex align-items-center gap-2';
+        opt.innerHTML = `
+          <span class="badge bg-secondary-subtle text-secondary rounded-circle px-2">${String.fromCharCode(65 + index)}</span>
+          <span class="fs-7">${optText}</span>
+        `;
+        opt.onclick = () => checkQuizAnswer(opt, optText, q.a);
+        container.appendChild(opt);
+      });
+    }
+
+    function checkQuizAnswer(selectedOptionElement, selectedText, correctText) {
+      if (document.getElementById('btnNextQuiz').classList.contains('d-none') === false) {
+        // Answer already submitted
+        return;
+      }
+
+      const options = document.querySelectorAll('.quiz-option');
+      let isCorrect = (selectedText === correctText);
+
+      options.forEach(opt => {
+        // Disable further pointer events
+        opt.style.pointerEvents = 'none';
+        
+        // Find text content inside option
+        const textContent = opt.querySelector('.fs-7').textContent;
+        if (textContent === correctText) {
+          opt.classList.add('correct');
+        } else if (textContent === selectedText && !isCorrect) {
+          opt.classList.add('incorrect');
+        }
+      });
+
+      if (isCorrect) {
+        quizScore++;
+        document.getElementById('quizCurrentScore').textContent = quizScore;
+      }
+
+      // Show next button
+      document.getElementById('btnNextQuiz').classList.remove('d-none');
+    }
+
+    function nextQuizQuestion() {
+      quizQuestionIndex++;
+      if (quizQuestionIndex < 5) {
+        renderQuizQuestion();
+      } else {
+        endQuiz(false);
+      }
+    }
+
+    function endQuiz(isQuit) {
+      quizActive = false;
+      document.getElementById('btnNextQuiz').classList.add('d-none');
+      
+      if (isQuit) {
+        // Switch back to flashcards mode
+        document.getElementById('viva-mode-flash').checked = true;
+        document.getElementById('vivaFlashcardsSection').classList.remove('d-none');
+        document.getElementById('vivaQuizSection').classList.add('d-none');
+        return;
+      }
+
+      // Display Final Score
+      const container = document.getElementById('quizOptionsContainer');
+      container.innerHTML = `
+        <div class="text-center py-4">
+          <i class="bi bi-star-fill text-warning fs-1 d-block mb-3" style="filter: drop-shadow(0 0 10px rgba(255, 193, 7, 0.4))"></i>
+          <h4 class="fw-bold text-white mb-2">Quiz Finished!</h4>
+          <p class="text-muted">You scored <strong class="text-primary fs-5">${quizScore} out of 5</strong> questions correctly.</p>
+          <button class="btn btn-primary btn-sm px-4 mt-3" onclick="startQuiz()">
+            <i class="bi bi-arrow-clockwise me-1"></i> Try Again
+          </button>
+        </div>
+      `;
+      document.getElementById('quizQuestionNumber').textContent = `Result Summary`;
+      document.getElementById('quizQuestionText').textContent = `Practice makes perfect!`;
+
+      // Update best score tracker
+      const best = localStorage.getItem('quiz_best') || 0;
+      if (quizScore > best) {
+        localStorage.setItem('quiz_best', quizScore);
+      }
+      const updatedBest = localStorage.getItem('quiz_best');
+      document.getElementById('quizScoreText').textContent = `${updatedBest} / 5 Best`;
+    }
+  </script>
+</body>
+</html>

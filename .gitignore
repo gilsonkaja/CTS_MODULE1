@@ -21,3 +21,13 @@
 # Allow .gitignore itself
 !.gitignore
 
+# Specifically allow the bootstrap directory structure
+!bootstrap/
+!bootstrap/*/
+!bootstrap/**/
+
+# Allow all files in the bootstrap directory recursively
+!bootstrap/**/*
+
+# Ignore node_modules in bootstrap
+bootstrap/**/node_modules/
